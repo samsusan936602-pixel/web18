@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail — CHRISORA</title>
+  <meta name="description" content="Product details">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="product">
+  <div id="navbar"></div>
+
+  <div class="page-header" style="padding:40px 0 30px;">
+    <div class="container">
+      <div class="breadcrumb" style="margin-top:0;">
+        <a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><a href="#" id="cat-link">Category</a><span>/</span><span id="product-breadcrumb">Product</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="product-detail" id="product-detail">
+      <div class="skeleton" style="aspect-ratio:1;border-radius:16px;"></div>
+      <div>
+        <div class="skeleton" style="height:40px;width:70%;margin-bottom:16px;"></div>
+        <div class="skeleton" style="height:20px;width:40%;margin-bottom:20px;"></div>
+        <div class="skeleton" style="height:60px;width:100%;margin-bottom:20px;"></div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <section style="padding:60px 0;">
+      <div class="section-header">
+        <span class="section-tag">You May Also Like</span>
+        <h2>Related Products</h2>
+      </div>
+      <div class="product-grid" id="related-grid"></div>
+    </section>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const productId = App.getQueryParam('id');
+    let currentProduct = null;
+    let selectedVariant = {};
+    let currentImageIdx = 0;
+
+    async function loadProduct() {
+      const product = await Products.getById(productId);
+      if (!product) {
+        document.getElementById('product-detail').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;"><h2>Product not found</h2><a href="shop.html" class="btn btn-primary" style="margin-top:16px;">Back to Shop</a></div>';
+        return;
+      }
+      currentProduct = product;
+      document.title = `${product.name} — CHRISORA`;
+      document.getElementById('product-breadcrumb').textContent = product.name;
+      document.getElementById('cat-link').textContent = CATEGORY_MAP[product.category]?.name || product.category;
+      document.getElementById('cat-link').href = `category.html?cat=${product.category}`;
+
+      // Initialize variant selection
+      if (product.variants && product.variants.length) {
+        product.variants.forEach(v => { selectedVariant[v.name] = v.options[0]; });
+      }
+
+      const stars = '★'.repeat(Math.floor(product.rating)) + '☆'.repeat(5 - Math.floor(product.rating));
+      const discount = product.compareAtPrice > product.price
+        ? `<span class="price-original">$${product.compareAtPrice.toFixed(2)}</span><span class="discount-badge">Save ${(100 - (product.price / product.compareAtPrice * 100)).toFixed(0)}%</span>` : '';
+
+      const variantHtml = (product.variants || []).map(v => `
+        <div class="variant-group">
+          <label>${v.name}</label>
+          <div class="variant-options">
+            ${v.options.map((opt, i) => `<div class="variant-option ${i === 0 ? 'active' : ''}" data-variant="${v.name}" data-value="${opt}" onclick="selectVariant('${v.name}', '${opt}', this)">${opt}</div>`).join('')}
+          </div>
+        </div>`).join('');
+
+      document.getElementById('product-detail').innerHTML = `
+        <div class="product-gallery">
+          <div class="product-main-image">
+            <img id="main-image" src="${product.images[0]}" alt="${product.name}">
+          </div>
+          <div class="product-thumbnails">
+            ${product.images.map((img, i) => `
+              <div class="product-thumbnail ${i === 0 ? 'active' : ''}" onclick="changeImage(${i}, this)">
+                <img src="${img}" alt="${product.name} view ${i + 1}">
+              </div>`).join('')}
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-info-brand">${product.brand}</div>
+          <h1>${product.name}</h1>
+          <div class="product-info-rating">
+            <span class="stars">${stars}</span>
+            <span class="rating-count">${product.rating} (${product.reviewCount} reviews)</span>
+          </div>
+          <div class="product-info-price">
+            <span class="price-current">$${product.price.toFixed(2)}</span>
+            ${discount}
+          </div>
+          <p class="product-info-description">${product.description}</p>
+          ${variantHtml}
+          <div class="product-qty">
+            <label style="font-weight:600;color:var(--primary);">Quantity:</label>
+            <div class="qty-selector">
+              <button class="qty-btn" onclick="changeQty(-1)">-</button>
+              <input class="qty-input" type="text" id="qty-input" value="1" readonly>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <span style="font-size:0.85rem;color:var(--text-light);">${product.stock} in stock</span>
+          </div>
+          <div class="product-detail-actions">
+            <button class="btn btn-primary btn-lg" style="flex:1;" onclick="addToCart()">Add to Cart</button>
+            <button class="btn btn-secondary btn-lg" onclick="buyNow()">Buy Now</button>
+          </div>
+          <div class="product-meta">
+            <div class="product-meta-item"><strong>SKU:</strong> ${product.sku}</div>
+            <div class="product-meta-item"><strong>Category:</strong> ${CATEGORY_MAP[product.category]?.name || product.category}</div>
+            <div class="product-meta-item"><strong>Subcategory:</strong> ${SUBCATEGORY_MAP[product.subcategory] || product.subcategory}</div>
+            <div class="product-meta-item"><strong>Brand:</strong> ${product.brand}</div>
+            <div class="product-meta-item"><strong>Tags:</strong> ${product.tags.join(', ')}</div>
+          </div>
+        </div>`;
+
+      // Load related
+      const related = (await Products.getByCategory(product.category))
+        .filter(p => p.id !== product.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 4);
+      document.getElementById('related-grid').innerHTML = Products.renderGrid(related);
+      Animations.init();
+    }
+
+    function changeImage(idx, el) {
+      currentImageIdx = idx;
+      document.getElementById('main-image').src = currentProduct.images[idx];
+      document.querySelectorAll('.product-thumbnail').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectVariant(name, value, el) {
+      selectedVariant[name] = value;
+      el.parentElement.querySelectorAll('.variant-option').forEach(o => o.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function changeQty(delta) {
+      const input = document.getElementById('qty-input');
+      let val = parseInt(input.value) + delta;
+      if (val < 1) val = 1;
+      if (val > currentProduct.stock) val = currentProduct.stock;
+      input.value = val;
+    }
+
+    function addToCart() {
+      const qty = parseInt(document.getElementById('qty-input').value);
+      Cart.add(currentProduct.id, currentProduct.name, currentProduct.price, currentProduct.images[0], qty, selectedVariant);
+    }
+
+    function buyNow() {
+      addToCart();
+      setTimeout(() => window.location.href = 'checkout.html', 500);
+    }
+
+    document.addEventListener('DOMContentLoaded', loadProduct);
+  </script>
+</body>
+</html>

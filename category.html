@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category — CHRISORA</title>
+  <meta name="description" content="Browse products by category.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="category">
+  <div id="navbar"></div>
+
+  <div class="page-header">
+    <div class="container">
+      <h1 id="cat-title">Category</h1>
+      <p id="cat-desc">Quality tools for your craft</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span id="cat-breadcrumb">Category</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Subcategory tabs -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:32px 0;" id="sub-tabs"></div>
+    <div class="product-grid" id="product-grid">
+      <div class="skeleton" style="aspect-ratio:1;border-radius:16px;"></div>
+      <div class="skeleton" style="aspect-ratio:1;border-radius:16px;"></div>
+      <div class="skeleton" style="aspect-ratio:1;border-radius:16px;"></div>
+      <div class="skeleton" style="aspect-ratio:1;border-radius:16px;"></div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const cat = App.getQueryParam('cat') || 'sewing-tools';
+    const sub = App.getQueryParam('sub');
+    const catInfo = CATEGORY_MAP[cat] || { name: 'All Products' };
+    document.getElementById('cat-title').textContent = catInfo.name;
+    document.getElementById('cat-breadcrumb').textContent = catInfo.name;
+
+    const CAT_DESCS = {
+      'sewing-tools': 'Professional scissors, precision measuring tools, and thread organizers for serious sewists.',
+      'quilting': 'Self-healing cutting mats, quilt rulers, and storage solutions that make quilting a joy.',
+      'embroidery': 'Beautiful hoops, vibrant thread kits, and essential accessories for your embroidery projects.',
+    };
+    document.getElementById('cat-desc').textContent = CAT_DESCS[cat] || 'Quality tools for creative makers.';
+
+    async function loadCategory() {
+      const all = await Products.load();
+      const catProducts = all.filter(p => p.category === cat);
+      const subs = [...new Set(catProducts.map(p => p.subcategory))];
+      const tabsEl = document.getElementById('sub-tabs');
+      let tabsHtml = `<button class="variant-option ${!sub ? 'active' : ''}" onclick="window.location.href='category.html?cat=${cat}'">All (${catProducts.length})</button>`;
+      subs.forEach(s => {
+        const count = catProducts.filter(p => p.subcategory === s).length;
+        tabsHtml += `<button class="variant-option ${sub === s ? 'active' : ''}" onclick="window.location.href='category.html?cat=${cat}&sub=${s}'">${SUBCATEGORY_MAP[s] || s} (${count})</button>`;
+      });
+      tabsEl.innerHTML = tabsHtml;
+
+      let display = catProducts;
+      if (sub) display = catProducts.filter(p => p.subcategory === sub);
+      document.getElementById('product-grid').innerHTML = Products.renderGrid(display);
+      Animations.init();
+    }
+
+    document.addEventListener('DOMContentLoaded', loadCategory);
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — CHRISORA</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="cart">
+  <div id="navbar"></div>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Shopping Cart</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span>/</span><span>Cart</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cart-layout">
+      <div id="cart-container" class="cart-items"></div>
+      <div id="cart-summary" class="cart-summary"></div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Cart.render();
+    });
+  </script>
+</body>
+</html>
