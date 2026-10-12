@@ -41,9 +41,18 @@ const Cart = {
     return this.getItems().reduce((s, i) => s + i.price * i.qty, 0);
   },
 
-  render() {
+  async render() {
     const container = document.getElementById('cart-container');
     if (!container) return;
+    if (this.getItems().length) {
+      try { await API.getProductsFromStorage(); }
+      catch {
+        container.textContent = 'We could not refresh your cart prices. Please reload this page before checking out.';
+        const summary = document.getElementById('cart-summary');
+        if (summary) summary.style.display = 'none';
+        return;
+      }
+    }
     const items = this.getItems();
     if (items.length === 0) {
       const layout = container.closest('.cart-layout');

@@ -12,13 +12,14 @@ test('checkout does not collect card data without a configured payment processor
   assert.doesNotMatch(checkout, /name="cardNumber"/);
   assert.doesNotMatch(checkout, /name="cvv"/);
   assert.doesNotMatch(checkout, /mockCheckout/);
-  assert.match(checkout, /online checkout is not available/i);
+  assert.match(checkout, /id="secure-payment" hidden/);
+  assert.doesNotMatch(checkout, /<iframe|\son\w+=|<script>/i);
   assert.match(checkout, /support@chrisora\.com/i);
 });
 
 test('payment policy does not claim PCI compliance before a payment processor is connected', () => {
   assert.doesNotMatch(policies, /Web18 is PCI DSS .*compliant/i);
-  assert.match(policies, /not currently accept payment card information/i);
+  assert.match(policies, /sent directly from your browser to our payment provider/i);
 });
 
 test('public contact page uses the configured CHRISORA support details', () => {

@@ -6,6 +6,26 @@
 const API = {
   baseURL: '/api/v1',
   staticMode: true,
+  catalogRevision: '20261009-prices',
+  _catalog: null,
+  _catalogRequest: null,
+
+  // Payment APIs always use the server, independently of the legacy catalog demo.
+  async paymentRequest(path, body) {
+    const response = await fetch('/api/payments' + path, {
+      method: body === undefined ? 'GET' : 'POST', credentials: 'same-origin',
+      headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(path.endsWith('/pay') ? 55000 : 15000),
+    });
+    let result;
+    try { result = await response.json(); } catch { result = { error: 'The request could not be completed. Please try again.' }; }
+    if (!response.ok) {
+      const error = new Error(result.error || 'Payment is unavailable.');
+      error.field = result.field; error.order = result.order; error.status = response.status; throw error;
+    }
+    return result;
+  },
 
   async request(path, options = {}) {
     if (this.staticMode) {
@@ -99,7 +119,7 @@ const API = {
     if (path === '/user/orders' && method === 'GET') return this.getOrders();
 
     // Checkout
-    if (path === '/checkout' && method === 'POST') return this.mockCheckout(body);
+    if (path === '/checkout' && method === 'POST') throw new Error('Use secure checkout.');
 
     // Newsletter
     if (path === '/newsletter' && method === 'POST') return { success: true, message: 'Subscribed!' };
@@ -108,31 +128,51 @@ const API = {
   },
 
   async getProductsFromStorage() {
-    const cached = localStorage.getItem('web18_products');
-    if (cached) {
-      try { return JSON.parse(cached); } catch { /* fall through */ }
+    // Refresh once per page; a previous browser catalog must not pin old prices forever.
+    if (!this._catalogRequest) {
+      this._catalogRequest = (async () => {
+        const res = await fetch('/assets/data/products.json?v=' + this.catalogRevision, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Unable to refresh product prices. Please reload the page.');
+        const data = await res.json();
+        if (!Array.isArray(data) || data.some(p => !p.id || !Number.isFinite(p.price) || p.price <= 0)) throw new Error('Product prices are unavailable. Please reload the page.');
+        this._catalog = data;
+        try { localStorage.setItem('web18_products', JSON.stringify(data)); } catch { /* Catalog rendering does not depend on a writable cache. */ }
+        this.getCart();
+        return data;
+      })().catch(error => { this._catalogRequest = null; throw error; });
     }
-    const res = await fetch('assets/data/products.json');
-    const data = await res.json();
-    localStorage.setItem('web18_products', JSON.stringify(data));
-    return data;
+    return this._catalogRequest;
   },
 
   // === Cart (localStorage) ===
+  newCartId() {
+    return globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+  },
   getCart() {
-    return JSON.parse(localStorage.getItem('web18_cart') || '[]');
+    const cart = JSON.parse(localStorage.getItem('web18_cart') || '[]');
+    if (!Array.isArray(cart)) return [];
+    const seen = new Set(); let migrated = false;
+    for (const item of cart) {
+      if (!item.id || seen.has(item.id)) { item.id = this.newCartId(); migrated = true; }
+      seen.add(item.id);
+      const product = this._catalog?.find(p => p.id === item.productId);
+      if (product && item.price !== product.price) { item.price = product.price; migrated = true; }
+    }
+    if (migrated) this.saveCart(cart);
+    return cart;
   },
   saveCart(cart) {
     localStorage.setItem('web18_cart', JSON.stringify(cart));
     return cart;
   },
   addToCart({ productId, name, price, image, qty, variant }) {
+    price = this._catalog?.find(p => p.id === productId)?.price ?? price;
     const cart = this.getCart();
     const existing = cart.find(i => i.productId === productId && JSON.stringify(i.variant) === JSON.stringify(variant));
     if (existing) {
       existing.qty += qty || 1;
     } else {
-      cart.push({ id: Date.now().toString(), productId, name, price, image, qty: qty || 1, variant });
+      cart.push({ id: this.newCartId(), productId, name, price, image, qty: qty || 1, variant });
     }
     return this.saveCart(cart);
   },
@@ -182,20 +222,6 @@ const API = {
   getOrders() {
     return JSON.parse(localStorage.getItem('web18_orders') || '[]');
   },
-  mockCheckout(data) {
-    const orders = JSON.parse(localStorage.getItem('web18_orders') || '[]');
-    const order = {
-      id: 'ORD-' + Date.now(),
-      ...data,
-      status: 'processing',
-      createdAt: new Date().toISOString(),
-    };
-    orders.unshift(order);
-    localStorage.setItem('web18_orders', JSON.stringify(orders));
-    localStorage.removeItem('web18_cart');
-    return { success: true, orderId: order.id };
-  },
-
   // === Public API Methods ===
   getProducts(params = {}) {
     const query = new URLSearchParams(params).toString();

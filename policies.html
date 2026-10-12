@@ -81,7 +81,7 @@
           <h3>3. Information Sharing and Disclosure</h3>
           <p>We do not sell your personal information. We may share your information with the following categories of third parties for business purposes:</p>
           <ul>
-            <li><strong>Payment Processors:</strong> Stripe, PayPal, and other payment gateways to process transactions securely.</li>
+            <li><strong>Payment Processors:</strong> Our payment providers tokenize payment details and process authorized transactions. Our servers receive payment tokens and transaction status, not full card numbers or security codes.</li>
             <li><strong>Shipping Carriers:</strong> USPS, UPS, FedEx, and DHL for order delivery.</li>
             <li><strong>Service Providers:</strong> Email service providers, analytics platforms, and hosting services that support our operations.</li>
             <li><strong>Legal Authorities:</strong> When required by law, court order, or to protect our rights, safety, or property.</li>
@@ -412,7 +412,7 @@
           <p>We use services from third-party providers that may set cookies on your device:</p>
           <ul>
             <li><strong>Google Analytics:</strong> Website analytics and usage statistics.</li>
-            <li><strong>Stripe/PayPal:</strong> Secure payment processing.</li>
+            <li><strong>Payment services:</strong> Secure payment tokenization and transaction processing during checkout.</li>
             <li><strong>Facebook/Meta Pixel:</strong> Conversion tracking and ad personalization (opt-in).</li>
             <li><strong>Google Ads:</strong> Remarketing and conversion tracking (opt-in).</li>
           </ul>
@@ -482,9 +482,9 @@
           <p><strong>Effective Date:</strong> January 1, 2026</p>
           <p>At Web18, the security of your payment information is a top priority. We implement industry-standard security measures to protect your financial data during every transaction.</p>
 
-          <h3>1. PCI DSS Compliance</h3>
+          <h3>1. Payment Data Handling</h3>
           <div class="policy-highlight">
-            <p><strong>CHRISORA does not currently accept payment card information on this website.</strong> Online payments will only be enabled after a PCI-compliant third-party payment processor has been configured.</p>
+            <p><strong>Payment details are sent directly from your browser to our payment provider for tokenization.</strong> Our servers use a single-use payment token to request payment. We do not store card numbers or security codes. This description is not a certification of PCI DSS compliance.</p>
           </div>
 
           <h3>2. SSL/TLS Encryption</h3>
@@ -554,9 +554,9 @@
 
   <div id="footer"></div>
 
-  <script src="assets/js/api.js"></script>
+  <script src="assets/js/api.js?v=20261009-prices"></script>
   <script src="assets/js/animations.js"></script>
-  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/cart.js?v=20261009-prices"></script>
   <script src="assets/js/auth.js"></script>
   <script src="assets/js/products.js"></script>
   <script src="assets/js/app.js"></script>

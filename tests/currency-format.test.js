@@ -39,7 +39,7 @@ test('product and order price surfaces use dollar-prefixed formatting', () => {
   assert.match(productHtml, /\$\$\{product\.compareAtPrice\.toFixed\(2\)\}/);
   assert.match(cartJs, /\$\$\{\(item\.price \* item\.qty\)\.toFixed\(2\)\}/);
   assert.match(appJs, /return '\$' \+ parseFloat\(price\)\.toFixed\(2\);/);
-  assert.match(checkoutHtml, /textContent = '\$' \+ subtotal\.toFixed\(2\);/);
-  assert.match(checkoutHtml, /textContent = shipping === 0 \? 'FREE' : '\$' \+ shipping\.toFixed\(2\);/);
+  assert.match(checkoutHtml, /Total \(USD\)/);
+  assert.match(fs.readFileSync(path.join(root, 'assets/js/checkout.js'), 'utf8'), /currency:'USD'/);
   assert.match(accountHtml, /\$\$\{o\.total\.toFixed\(2\)\}/);
 });

@@ -1,0 +1,27 @@
+[Unit]
+Description=CHRISORA payment API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=chrisora-payments
+Group=chrisora-payments
+WorkingDirectory=/opt/chrisora-payments/current
+EnvironmentFile=/etc/chrisora-payments.env
+ExecStart=/usr/bin/node server/server.cjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=65
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/chrisora-payments
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

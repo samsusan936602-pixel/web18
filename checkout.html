@@ -1,251 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Checkout — CHRISORA</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
-</head>
-<body data-page="checkout">
-  <div id="navbar"></div>
-
-  <div class="page-header">
-    <div class="container">
-      <h1>Checkout</h1>
-      <div class="breadcrumb">
-        <a href="index.html">Home</a><span>/</span><a href="cart.html">Cart</a><span>/</span><span>Checkout</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="container">
-    <div class="checkout-layout">
-      <div>
-        <!-- Shipping Address -->
-        <div class="checkout-section">
-          <h3><span class="step-num">1</span> Shipping Address</h3>
-          <form id="shipping-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label>First Name *</label>
-                <input type="text" name="firstName" required>
-              </div>
-              <div class="form-group">
-                <label>Last Name *</label>
-                <input type="text" name="lastName" required>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Email *</label>
-              <input type="email" name="email" required>
-            </div>
-            <div class="form-group">
-              <label>Phone *</label>
-              <input type="tel" name="phone" required>
-            </div>
-            <div class="form-group">
-              <label>Street Address *</label>
-              <input type="text" name="address" required>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>City *</label>
-                <input type="text" name="city" required>
-              </div>
-              <div class="form-group">
-                <label>State *</label>
-                <select name="state" required>
-                  <option value="">Select State</option>
-                  <option value="CO">Colorado</option>
-                  <option value="AL">Alabama</option>
-                  <option value="AK">Alaska</option>
-                  <option value="AZ">Arizona</option>
-                  <option value="AR">Arkansas</option>
-                  <option value="CA">California</option>
-                  <option value="CT">Connecticut</option>
-                  <option value="DE">Delaware</option>
-                  <option value="FL">Florida</option>
-                  <option value="GA">Georgia</option>
-                  <option value="HI">Hawaii</option>
-                  <option value="ID">Idaho</option>
-                  <option value="IL">Illinois</option>
-                  <option value="IN">Indiana</option>
-                  <option value="IA">Iowa</option>
-                  <option value="KS">Kansas</option>
-                  <option value="KY">Kentucky</option>
-                  <option value="LA">Louisiana</option>
-                  <option value="ME">Maine</option>
-                  <option value="MD">Maryland</option>
-                  <option value="MA">Massachusetts</option>
-                  <option value="MI">Michigan</option>
-                  <option value="MN">Minnesota</option>
-                  <option value="MS">Mississippi</option>
-                  <option value="MO">Missouri</option>
-                  <option value="MT">Montana</option>
-                  <option value="NE">Nebraska</option>
-                  <option value="NV">Nevada</option>
-                  <option value="NH">New Hampshire</option>
-                  <option value="NJ">New Jersey</option>
-                  <option value="NM">New Mexico</option>
-                  <option value="NY">New York</option>
-                  <option value="NC">North Carolina</option>
-                  <option value="ND">North Dakota</option>
-                  <option value="OH">Ohio</option>
-                  <option value="OK">Oklahoma</option>
-                  <option value="OR">Oregon</option>
-                  <option value="PA">Pennsylvania</option>
-                  <option value="RI">Rhode Island</option>
-                  <option value="SC">South Carolina</option>
-                  <option value="SD">South Dakota</option>
-                  <option value="TN">Tennessee</option>
-                  <option value="TX">Texas</option>
-                  <option value="UT">Utah</option>
-                  <option value="VT">Vermont</option>
-                  <option value="VA">Virginia</option>
-                  <option value="WA">Washington</option>
-                  <option value="WV">West Virginia</option>
-                  <option value="WI">Wisconsin</option>
-                  <option value="WY">Wyoming</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>ZIP Code *</label>
-              <input type="text" name="zip" pattern="[0-9]{5}" required>
-            </div>
-          </form>
-        </div>
-
-        <!-- Shipping Method -->
-        <div class="checkout-section">
-          <h3><span class="step-num">2</span> Shipping Method</h3>
-          <div class="filter-options">
-            <div class="filter-option">
-              <input type="radio" name="shipping" id="ship-standard" value="standard" checked>
-              <label for="ship-standard">Standard Shipping (3-5 business days) — $7.99</label>
-            </div>
-            <div class="filter-option">
-              <input type="radio" name="shipping" id="ship-express" value="express">
-              <label for="ship-express">Express Shipping (1-2 business days) — $14.99</label>
-            </div>
-            <div class="filter-option">
-              <input type="radio" name="shipping" id="ship-free" value="free" disabled>
-              <label for="ship-free" style="color:var(--text-light);">Free Shipping (orders over $75) — FREE</label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Payment -->
-        <div class="checkout-section">
-          <h3><span class="step-num">3</span> Online Checkout</h3>
-          <div class="payment-icons payment-icons--checkout">
-            <img class="payment-icon" src="assets/images/icons/visa.svg" alt="Visa" title="Visa">
-            <img class="payment-icon" src="assets/images/icons/mastercard.svg" alt="Mastercard" title="Mastercard">
-            <img class="payment-icon" src="assets/images/icons/amex.svg" alt="Amex" title="Amex">
-            <img class="payment-icon" src="assets/images/icons/discover.svg" alt="Discover" title="Discover">
-            <img class="payment-icon" src="assets/images/icons/paypal.svg" alt="PayPal" title="PayPal">
-            <img class="payment-icon" src="assets/images/icons/applepay.svg" alt="Apple Pay" title="Apple Pay">
-            <img class="payment-icon" src="assets/images/icons/googlepay.svg" alt="Google Pay" title="Google Pay">
-            <img class="payment-icon" src="assets/images/icons/shoppay.svg" alt="Shop Pay" title="Shop Pay">
-          </div>
-          <div style="font-size:0.8rem;color:var(--text-light);margin-bottom:16px;display:flex;align-items:center;gap:6px;">
-            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            Online checkout is not available yet. We do not currently accept payment card information on this website. For help, contact <a href="mailto:support@chrisora.com">support@chrisora.com</a>.
-          </div>
-          <form id="payment-form" hidden aria-hidden="true">
-            <div class="form-group">
-              <label>Card Number *</label>
-              <input type="text" name="cardNumber-disabled" autocomplete="off" disabled>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Expiry Date *</label>
-                <input type="text" name="expiry-disabled" autocomplete="off" disabled>
-              </div>
-              <div class="form-group">
-                <label>CVV *</label>
-                <input type="text" name="cvv-disabled" autocomplete="off" disabled>
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Name on Card *</label>
-              <input type="text" name="cardName-disabled" autocomplete="off" disabled>
-            </div>
-          </form>
-        </div>
-
-        <!-- Billing -->
-        <div class="checkout-section">
-          <h3><span class="step-num">4</span> Billing Address</h3>
-          <div class="filter-option">
-            <input type="checkbox" id="billing-same" checked>
-            <label for="billing-same">Same as shipping address</label>
-          </div>
-        </div>
-      </div>
-
-      <!-- Order Summary -->
-      <div>
-        <div class="cart-summary" style="position:sticky;top:96px;">
-          <h3>Order Summary</h3>
-          <div id="checkout-items"></div>
-          <div class="stitch-line"></div>
-          <div class="summary-row"><span>Subtotal</span><span id="checkout-subtotal">$0.00</span></div>
-          <div class="summary-row"><span>Shipping</span><span id="checkout-shipping">$7.99</span></div>
-          <div class="summary-row"><span>CO Sales Tax (2.9%)</span><span id="checkout-tax">$0.00</span></div>
-          <div class="summary-row total"><span>Total</span><span id="checkout-total">$0.00</span></div>
-          <a class="btn btn-primary btn-lg" style="display:block;width:100%;margin-top:16px;text-align:center;" href="contact.html">Contact Support</a>
-          <p style="text-align:center;margin-top:12px;font-size:0.8rem;color:var(--text-light);">
-            By placing your order, you agree to our <a href="policies.html#terms">Terms</a> and <a href="policies.html#returns">Return Policy</a>.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="footer"></div>
-
-  <script src="assets/js/api.js"></script>
-  <script src="assets/js/animations.js"></script>
-  <script src="assets/js/cart.js"></script>
-  <script src="assets/js/auth.js"></script>
-  <script src="assets/js/products.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script>
-    function renderCheckout() {
-      const items = Cart.getItems();
-      if (items.length === 0) {
-        window.location.href = 'cart.html';
-        return;
-      }
-      document.getElementById('checkout-items').innerHTML = items.map(i => `
-        <div style="display:flex;gap:12px;margin-bottom:12px;">
-          <img src="${i.image}" style="width:60px;height:60px;border-radius:8px;object-fit:cover;">
-          <div style="flex:1;">
-            <div style="font-size:0.9rem;font-weight:600;">${i.name}</div>
-            <div style="font-size:0.8rem;color:var(--text-light);">Qty: ${i.qty}</div>
-          </div>
-          <div style="font-weight:700;color:var(--accent);">$${(i.price * i.qty).toFixed(2)}</div>
-        </div>
-      `).join('');
-      const subtotal = Cart.total();
-      const shipping = subtotal > 75 ? 0 : 7.99;
-      const tax = subtotal * 0.029;
-      const total = subtotal + shipping + tax;
-      document.getElementById('checkout-subtotal').textContent = '$' + subtotal.toFixed(2);
-      document.getElementById('checkout-shipping').textContent = shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2);
-      document.getElementById('checkout-tax').textContent = '$' + tax.toFixed(2);
-      document.getElementById('checkout-total').textContent = '$' + total.toFixed(2);
-    }
-
-    function placeOrder() {
-      const shipForm = document.getElementById('shipping-form');
-      Toast.show('Online checkout is not available yet. Please contact support.', 'info');
-    }
-
-    document.addEventListener('DOMContentLoaded', renderCheckout);
-  </script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Secure checkout — CHRISORA</title>
+<link rel="icon" href="/assets/images/icons/chrisora.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css"><link rel="stylesheet" href="/assets/css/checkout.css">
+<script src="/assets/js/api.js?v=20261009-prices" defer></script><script src="/assets/js/checkout.js?v=20260909-review4" defer></script>
+</head><body>
+<header class="checkout-header"><a href="/">CHRISORA</a><a href="/cart.html">Back to cart</a></header>
+<main class="checkout-shell"><div>
+<p>A little closer to your next creation</p><h1>Secure checkout</h1>
+<p id="checkout-status" role="status" aria-live="polite">Checking payment availability…</p>
+<form id="order-form"><fieldset id="address-fields"><legend>1. Contact &amp; delivery</legend>
+<label>Email<input id="customer-email" type="email" maxlength="255" autocomplete="email" required></label>
+<div id="shipping-fields" class="address-grid"></div><p>Standard US shipping: $7.99. Free on orders over $75.</p>
+<label class="check-row"><input id="same-address" type="checkbox" checked> Billing address matches delivery address</label>
+<div id="billing-section" hidden><h2>Billing address</h2><div id="billing-fields" class="address-grid"></div></div>
+</fieldset><button id="review-order" type="submit" class="btn btn-primary" disabled>Review total</button></form>
+<section id="secure-payment" hidden aria-labelledby="payment-title"><h2 id="payment-title">2. Secure payment</h2>
+<p>Your payment details are encrypted and processed securely.</p>
+<form id="card-form" autocomplete="off"><fieldset id="card-fields"><legend class="sr-only">Payment details</legend>
+<label>Card number<input id="payment-number" inputmode="numeric" autocomplete="cc-number" maxlength="23" required></label>
+<div class="card-grid"><label>Expiry month<input id="payment-month" inputmode="numeric" autocomplete="cc-exp-month" pattern="0?[1-9]|1[0-2]" placeholder="MM" maxlength="2" required></label>
+<label>Expiry year<input id="payment-year" inputmode="numeric" autocomplete="cc-exp-year" pattern="20[0-9]{2}" placeholder="YYYY" maxlength="4" required></label>
+<label>Security code<input id="payment-code" type="password" inputmode="numeric" autocomplete="cc-csc" pattern="[0-9]{3,4}" maxlength="4" required></label></div>
+</fieldset><button id="pay-button" class="btn btn-primary" type="submit">Pay securely</button></form>
+<button id="edit-order" type="button" class="btn btn-outline">Edit details</button>
+<p>By paying, you agree to our <a href="/policies.html#terms">Terms</a> and <a href="/policies.html#returns">7-day return policy</a>.</p></section>
+</div><aside class="order-summary"><h2>Your order</h2><ul id="order-items"></ul>
+<dl><div><dt>Subtotal</dt><dd id="order-subtotal">—</dd></div><div><dt>Shipping</dt><dd id="order-shipping">—</dd></div><div><dt>Sales tax</dt><dd id="order-tax">—</dd></div><div class="order-total"><dt>Total (USD)</dt><dd id="order-total">—</dd></div></dl>
+<p id="order-reference"></p><p>Need a hand? <a href="mailto:support@chrisora.com">support@chrisora.com</a></p></aside></main>
+<dialog id="payment-dialog" aria-labelledby="payment-dialog-title" aria-describedby="payment-dialog-message"><h2 id="payment-dialog-title">Payment status</h2><p id="payment-dialog-message" aria-live="polite"></p><p id="payment-dialog-reference"></p><button id="payment-dialog-close" type="button" class="btn btn-outline">Close</button></dialog>
+<footer class="checkout-footer">CHRISORA LLC · <a href="/policies.html#privacy">Privacy</a> · <a href="/contact.html">Contact us</a></footer>
+</body></html>

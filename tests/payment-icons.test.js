@@ -10,9 +10,8 @@ const styles = fs.readFileSync(path.join(root, 'assets/css/style.css'), 'utf8');
 const responsive = fs.readFileSync(path.join(root, 'assets/css/responsive.css'), 'utf8');
 const iconDir = path.join(root, 'assets/images/icons');
 
-test('checkout uses the shared payment icon component without inline sizing', () => {
-  assert.match(checkout, /class="payment-icons payment-icons--checkout"/);
-  assert.doesNotMatch(checkout, /class="payment-icon"[^>]*style=/);
+test('checkout does not advertise unconfigured wallet payment methods', () => {
+  assert.doesNotMatch(checkout, /paypal\.svg|shoppay\.svg|googlepay\.svg|applepay\.svg/);
 });
 
 test('footer uses the compact payment icon component', () => {
